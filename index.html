@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nearby People Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">⌖</div>
+            <div>
+                <h1>Nearby People Finder</h1>
+                <p>Find people within a selected geographical radius</p>
+            </div>
+        </div>
+        <span class="api-status"><span class="status-dot"></span> Location search</span>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <p class="eyebrow">GEOLOCATION SEARCH</p>
+            <h2>Find people around a location.</h2>
+            <p class="intro-text">Enter a starting point and radius. The app will ask your Spring Boot API to find matching people.</p>
+        </section>
+
+        <section class="search-panel">
+            <div class="panel-heading">
+                <div>
+                    <h3>Search area</h3>
+                    <p>Enter coordinates and the maximum distance.</p>
+                </div>
+                <span class="pin-icon">◎</span>
+            </div>
+
+            <form id="searchForm">
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="latitude">Latitude</label>
+                        <input type="number" id="latitude" name="latitude" step="any" min="-90" max="90" value="13.6288" required>
+                        <small>Between -90 and 90</small>
+                    </div>
+                    <div class="field">
+                        <label for="longitude">Longitude</label>
+                        <input type="number" id="longitude" name="longitude" step="any" min="-180" max="180" value="79.4192" required>
+                        <small>Between -180 and 180</small>
+                    </div>
+                    <div class="field">
+                        <label for="km">Radius (kilometres)</label>
+                        <input type="number" id="km" name="km" step="any" min="0.1" value="10" required>
+                        <small>Maximum search distance</small>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="secondary-btn" id="resetBtn">Reset</button>
+                    <button type="submit" class="primary-btn" id="searchBtn">
+                        <span id="buttonText">Search nearby people</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <section class="results-section">
+            <div class="results-heading">
+                <div>
+                    <p class="eyebrow">SEARCH RESULTS</p>
+                    <h3>People in your radius</h3>
+                </div>
+                <span class="result-count" id="resultCount">0 found</span>
+            </div>
+
+            <div id="message" class="message empty-state">
+                <div class="empty-icon">⌖</div>
+                <h4>Ready when you are</h4>
+                <p>Enter your coordinates and select Search to view matching people.</p>
+            </div>
+
+            <div class="table-wrap" id="tableWrap" hidden>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Area</th>
+                            <th>Distance</th>
+                            <th>Phone</th>
+                            <th>Latitude</th>
+                            <th>Longitude</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <span>Nearby People Finder</span>
+            <span>Powered by Spring Boot &amp; MySQL</span>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
